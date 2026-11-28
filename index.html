@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080a0f">
+    <title>TRACE.OSINT — Global Criminal Intelligence</title>
+    <link rel="stylesheet" href="css.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">T</div>
+            <div>
+                <h2>TRACE<span>.OSINT</span></h2>
+                <small>GLOBAL INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <div class="nav-title">INTELIGÊNCIA</div>
+        <a href="#dashboard" class="nav-link active">◈ Dashboard Global</a>
+        <a href="#cases" class="nav-link">⌕ Casos Criminais</a>
+        <a href="#countries" class="nav-link">◎ Países</a>
+        <a href="#timeline" class="nav-link">◷ Linha do Tempo</a>
+
+        <div class="nav-title">MONITORAMENTO</div>
+        <a href="#news" class="nav-link">▤ Notícias Mundiais</a>
+        <a href="#cyber" class="nav-link">⌬ Cyber Intelligence</a>
+        <a href="#threats" class="nav-link">⚠ Ameaças Globais</a>
+
+        <div class="nav-title">TECNOLOGIA</div>
+        <a href="#ai" class="nav-link">✳ Inteligência Artificial</a>
+        <a href="#attack" class="nav-link">⌁ Attack Lab</a>
+        <a href="#defense" class="nav-link">⬡ Defense Lab</a>
+        <a href="#dev" class="nav-link">⌨ Development Lab</a>
+
+        <div class="sidebar-footer">
+            <span class="online-dot"></span>
+            DATABASE INTERFACE
+            <div class="creator">BY LUT DEV</div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button id="menuButton">☰</button>
+            <div class="breadcrumb">TRACE.OSINT / <strong>GLOBAL DASHBOARD</strong></div>
+            <div class="top-status"><span></span> GLOBAL MONITOR</div>
+        </header>
+
+        <div class="content">
+
+            <section id="dashboard" class="hero">
+                <div>
+                    <span class="eyebrow">GLOBAL CRIMINAL INTELLIGENCE DATABASE</span>
+                    <h1>Inteligência <span>Global</span></h1>
+                    <p>
+                        Um painel internacional de casos criminais,
+                        investigações públicas e acontecimentos documentados.
+                    </p>
+                    <a href="#cases" class="hero-button">EXPLORAR CASOS →</a>
+                </div>
+                <div class="globe">◎</div>
+            </section>
+
+            <section class="stats">
+                <article class="stat">
+                    <small>CASOS CADASTRADOS</small>
+                    <strong id="totalCases">0</strong>
+                    <span>Na base local</span>
+                </article>
+                <article class="stat">
+                    <small>PAÍSES</small>
+                    <strong id="totalCountries">0</strong>
+                    <span>Com registros</span>
+                </article>
+                <article class="stat">
+                    <small>CASOS NÃO SOLUCIONADOS</small>
+                    <strong id="openCases">0</strong>
+                    <span>Conforme fonte cadastrada</span>
+                </article>
+                <article class="stat">
+                    <small>CASOS COM CONDENAÇÃO</small>
+                    <strong id="closedCases">0</strong>
+                    <span>Com condenação registrada</span>
+                </article>
+            </section>
+
+            <section id="cases" class="cases-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">INTERNATIONAL CASE DATABASE</span>
+                        <h2>Casos criminais globais</h2>
+                        <p>Casos documentados em diferentes países.</p>
+                    </div>
+                    <span class="live-label">DATABASE</span>
+                </div>
+
+                <div class="filters">
+                    <input
+                        type="search"
+                        id="caseSearch"
+                        placeholder="Pesquisar nome, caso ou descrição..."
+                    >
+
+                    <select id="countryFilter">
+                        <option value="">Todos os países</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="">Todas as situações</option>
+                        <option value="condenado">Condenação</option>
+                        <option value="investigacao">Investigação ativa</option>
+                        <option value="nao-solucionado">Não solucionado</option>
+                    </select>
+
+                    <select id="categoryFilter">
+                        <option value="">Todas as categorias</option>
+                        <option value="homicidio">Homicídio</option>
+                        <option value="desaparecimento">Desaparecimento</option>
+                        <option value="crime-serial">Crime serial</option>
+                    </select>
+                </div>
+
+                <div class="results-heading">
+                    <span id="resultsCount">Carregando registros...</span>
+                    <span>ORDENADO POR DESTAQUE</span>
+                </div>
+
+                <div class="cases-grid" id="casesGrid"></div>
+
+                <div class="empty-state" id="emptyState" hidden>
+                    Nenhum caso encontrado com esses filtros.
+                </div>
+            </section>
+
+            <section id="countries" class="simple-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">WORLD COVERAGE</span>
+                        <h2>Distribuição por país</h2>
+                        <p>Países presentes na base de casos.</p>
+                    </div>
+                </div>
+                <div id="countryOverview" class="country-overview"></div>
+            </section>
+
+            <section id="timeline" class="simple-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">CASE CHRONOLOGY</span>
+                        <h2>Últimas atualizações cadastradas</h2>
+                        <p>Datas de referência dos registros da base.</p>
+                    </div>
+                </div>
+                <div id="timelineList" class="timeline-list"></div>
+            </section>
+
+            <section id="news" class="simple-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">WORLD MONITOR</span>
+                        <h2>Notícias mundiais</h2>
+                        <p>Fontes para acompanhamento internacional.</p>
+                    </div>
+                </div>
+                <div class="resource-grid">
+                    <a href="https://www.reuters.com/world/" target="_blank" rel="noopener">Reuters — World News ↗</a>
+                    <a href="https://www.bbc.com/news" target="_blank" rel="noopener">BBC — World News ↗</a>
+                    <a href="https://news.un.org/" target="_blank" rel="noopener">ONU News ↗</a>
+                </div>
+            </section>
+
+            <section id="cyber" class="simple-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">CYBER INTELLIGENCE</span>
+                        <h2>Segurança digital</h2>
+                        <p>Fontes públicas de ameaças e vulnerabilidades.</p>
+                    </div>
+                </div>
+                <div class="resource-grid">
+                    <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">NVD — Vulnerabilidades ↗</a>
+                    <a href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&CK ↗</a>
+                    <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA — KEV ↗</a>
+                </div>
+            </section>
+
+            <section id="threats" class="simple-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">GLOBAL THREAT MONITOR</span>
+                        <h2>Ameaças globais</h2>
+                        <p>Área reservada para alertas e incidentes verificados.</p>
+                    </div>
+                </div>
+                <div class="module-placeholder">MÓDULO DE MONITORAMENTO EM DESENVOLVIMENTO</div>
+            </section>
+
+            <section id="ai" class="simple-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">ARTIFICIAL INTELLIGENCE</span>
+                        <h2>Inteligência Artificial</h2>
+                        <p>Módulos especializados da plataforma.</p>
+                    </div>
+                </div>
+                <div class="module-grid">
+                    <article>✳ <h3>AI Investigator</h3><p>Análise de informações públicas.</p></article>
+                    <article>⬡ <h3>AI Defense</h3><p>Análise defensiva e triagem.</p></article>
+                    <article>⌨ <h3>AI Developer</h3><p>Criação de ferramentas e APIs.</p></article>
+                </div>
+            </section>
+
+            <section id="attack" class="simple-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">OFFENSIVE SECURITY</span>
+                        <h2>Attack Lab</h2>
+                        <p>Testes e simulações em ambientes autorizados.</p>
+                    </div>
+                </div>
+                <div class="module-placeholder">LABORATÓRIO DE TESTES CONTROLADOS</div>
+            </section>
+
+            <section id="defense" class="simple-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">DEFENSIVE SECURITY</span>
+                        <h2>Defense Lab</h2>
+                        <p>Monitoramento e resposta a incidentes.</p>
+                    </div>
+                </div>
+                <div class="module-placeholder">LABORATÓRIO DEFENSIVO</div>
+            </section>
+
+            <section id="dev" class="simple-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">DEVELOPMENT</span>
+                        <h2>Development Lab</h2>
+                        <p>Criação de aplicações, ferramentas e automações.</p>
+                    </div>
+                </div>
+                <div class="module-placeholder">LABORATÓRIO DE DESENVOLVIMENTO</div>
+            </section>
+
+            <footer>
+                <strong>TRACE.OSINT</strong>
+                <span>GLOBAL INTELLIGENCE PLATFORM</span>
+                <p>Desenvolvido por <b>BY LUT DEV</b> · © 2026</p>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<script src="consultas.js"></script>
+<script src="javascript.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
